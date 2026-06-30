@@ -1,0 +1,50 @@
+# Ignore bundler / vendor
+/vendor/bundle
+
+# Ignore logs and temp files
+/log/*
+!/log/.keep
+/tmp/*
+!/tmp/.keep
+/tmp/cache/*
+!/tmp/cache/.keep
+
+# Ignore uploaded files in development
+/storage/*
+!/storage/.keep
+/public/assets
+
+# Ignore master key for decrypted credentials
+/config/master.key
+
+# Local-only environment files
+.env*
+!.env.example
+
+# Ruby / Rails / SQLite
+*.sqlite3
+*.sqlite3-journal
+*.gem
+*.rbc
+/.config
+/coverage/
+/spec/reports/
+/test/reports/
+/test/tmp/
+/spec/tmp/
+
+# OS junk
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+*~

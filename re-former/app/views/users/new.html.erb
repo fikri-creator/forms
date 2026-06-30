@@ -1,0 +1,54 @@
+<h1>New User</h1>
+
+<%# ----------------------------------------------- %>
+<%# VARIANT A: completely raw HTML form             %>
+<%# ----------------------------------------------- %>
+<% if false %>
+  <%= form_tag(users_path) do %>
+    <%= text_field_tag :username %>
+    <%= email_field_tag :email %>
+    <%= password_field_tag :password %>
+    <%= submit_tag "Create" %>
+  <% end %>
+<% end %>
+
+<%# ----------------------------------------------- %>
+<%# VARIANT B: pure raw HTML (no Rails helpers)      %>
+<%# Demonstrates the underlying HTML the helpers    %>
+<%# generate for us under the hood.                 %>
+<%# ----------------------------------------------- %>
+<%= form_with(model: @user, local: true, html: { class: "user-form" }) do |f| %>
+
+  <% if @user.errors.any? %>
+    <div class="errors">
+      <h3><%= pluralize(@user.errors.count, "error") %> prohibited this user from being saved:</h3>
+      <ul>
+        <% @user.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :username %>
+    <%= f.text_field :username %>
+  </div>
+
+  <div class="field">
+    <%= f.label :email %>
+    <%= f.email_field :email %>
+  </div>
+
+  <div class="field">
+    <%= f.label :password %>
+    <%= f.password_field :password %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit "Create User" %>
+  </div>
+
+<% end %>
+
+<%= link_to "Back", users_path %>
